@@ -1,0 +1,241 @@
+{
+  "_readme": "An example of a project's config for the frontend check (harness-check frontend): two static-shell apps and a server-rendered site. The self-test (checks/selftest-frontend.mjs) runs its fixture with it, and adds a native app. Rules and options: checks/FRONTEND.md.",
+  "repoRoot": "../..",
+  "typescriptFrom": [
+    "backends/acme-backends"
+  ],
+  "baseline": "frontend.baseline.json",
+  "apps": [
+    {
+      "name": "acme-web",
+      "root": "frontends/acme-web",
+      "rendering": "static-shell",
+      "serverDataAllowed": [
+        "src/app/[locale]/shop/[slug]/**"
+      ],
+      "syncPages": [
+        "src/app/**/[shopId]/**/page.tsx"
+      ],
+      "forbiddenFiles": [
+        "src/app/**/[shopId]/**/layout.tsx"
+      ]
+    },
+    {
+      "name": "admin",
+      "root": "frontends/admin",
+      "rendering": "static-shell",
+      "pages": "use-client",
+      "forbiddenFiles": [
+        "src/app/**/(dashboard)/**/loading.tsx"
+      ]
+    },
+    {
+      "name": "marketing-site",
+      "root": "frontends/marketing-site",
+      "rendering": "server",
+      "_why": "Server-rendered: its pages and server components may load data through a service, so route and feature may import service here.",
+      "allowedImports": {
+        "route": [
+          "route",
+          "feature",
+          "app-shell",
+          "template",
+          "ui",
+          "hook",
+          "service",
+          "context",
+          "lib"
+        ],
+        "app-shell": [
+          "app-shell",
+          "template",
+          "ui",
+          "hook",
+          "context",
+          "lib"
+        ],
+        "template": [
+          "template",
+          "ui",
+          "hook",
+          "context",
+          "lib"
+        ],
+        "ui": [
+          "ui",
+          "hook",
+          "lib"
+        ],
+        "feature": [
+          "feature",
+          "app-shell",
+          "template",
+          "ui",
+          "hook",
+          "service",
+          "context",
+          "lib"
+        ],
+        "hook": [
+          "hook",
+          "service",
+          "context",
+          "lib"
+        ],
+        "service": [
+          "service",
+          "lib"
+        ],
+        "context": [
+          "context",
+          "hook",
+          "lib"
+        ],
+        "lib": [
+          "lib",
+          "service"
+        ]
+      }
+    }
+  ],
+  "include": [
+    "src/**/*.{ts,tsx}"
+  ],
+  "exclude": [
+    "**/*.d.ts",
+    "**/*.{test,spec}.{ts,tsx}",
+    "**/*.mock.{ts,tsx}",
+    "**/*.stories.{ts,tsx}",
+    "**/{__tests__,__mocks__,test,tests}/**"
+  ],
+  "layers": [
+    {
+      "layer": "route",
+      "path": "src/app/**"
+    },
+    {
+      "layer": "app-shell",
+      "path": "src/components/app-shell/**"
+    },
+    {
+      "layer": "template",
+      "path": "src/components/layout/**"
+    },
+    {
+      "layer": "ui",
+      "path": "src/components/ui/**"
+    },
+    {
+      "layer": "feature",
+      "path": "src/components/*/**"
+    },
+    {
+      "layer": "hook",
+      "path": "src/hooks/**"
+    },
+    {
+      "layer": "service",
+      "path": "src/services/**"
+    },
+    {
+      "layer": "context",
+      "path": "src/contexts/**"
+    },
+    {
+      "layer": "lib",
+      "path": "src/lib/**"
+    }
+  ],
+  "featureRoot": "src/components",
+  "allowedImports": {
+    "route": [
+      "route",
+      "feature",
+      "app-shell",
+      "template",
+      "ui",
+      "context",
+      "lib"
+    ],
+    "app-shell": [
+      "app-shell",
+      "template",
+      "ui",
+      "hook",
+      "context",
+      "lib"
+    ],
+    "template": [
+      "template",
+      "ui",
+      "hook",
+      "context",
+      "lib"
+    ],
+    "ui": [
+      "ui",
+      "hook",
+      "lib"
+    ],
+    "feature": [
+      "feature",
+      "app-shell",
+      "template",
+      "ui",
+      "hook",
+      "context",
+      "lib"
+    ],
+    "hook": [
+      "hook",
+      "service",
+      "context",
+      "lib"
+    ],
+    "service": [
+      "service",
+      "lib"
+    ],
+    "context": [
+      "context",
+      "hook",
+      "lib"
+    ],
+    "lib": [
+      "lib",
+      "service"
+    ]
+  },
+  "queryKeysFiles": [
+    "src/lib/query-keys.ts"
+  ],
+  "safeHtmlFiles": [
+    "src/components/ui/safe-html.tsx",
+    "src/components/ui/SafeHtml.tsx"
+  ],
+  "rawElements": {
+    "button": "Button",
+    "input": "Input",
+    "select": "Select",
+    "textarea": "Textarea",
+    "dialog": "Dialog"
+  },
+  "rawElementsAllowedIn": [
+    "src/components/ui/**",
+    "src/app/global-error.tsx"
+  ],
+  "rawColorsAllowedIn": [
+    "**/opengraph-image.tsx",
+    "**/twitter-image.tsx",
+    "**/icon.tsx",
+    "**/apple-icon.tsx",
+    "src/app/global-error.tsx"
+  ],
+  "phoneWidth": 320,
+  "rules": {
+    "fe/cross-feature": "warn",
+    "fe/palette-classes": "warn",
+    "fe/fixed-width": "warn"
+  },
+  "ignore": {}
+}

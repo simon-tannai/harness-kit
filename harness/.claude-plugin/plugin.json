@@ -1,0 +1,10 @@
+{
+  "name": "harness",
+  "displayName": "Maestro harness",
+  "version": "7.3.0",
+  "description": "A test-first delivery pipeline for TypeScript projects: a maestro directing a tech lead, UI/UX designer, tester, engineers and two reviewers, each kept in its lane by hooks and held to a gate. Each project brings a small profile; the hooks do nothing where there is none.",
+  "author": { "name": "Simon Tannai" },
+  "repository": "https://github.com/simon-tannai/harness-kit",
+  "license": "MIT",
+  "keywords": ["agents", "nestjs", "nextjs", "expo", "testing", "architecture"]
+}

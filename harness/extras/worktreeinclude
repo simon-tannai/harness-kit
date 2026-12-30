@@ -1,0 +1,9 @@
+# An example to adapt: copy it to `.worktreeinclude` at the repository root.
+# Gitignored files that new local workspaces should receive (.gitignore pattern syntax).
+# Only files git already ignores are eligible. Never put secret values here, only patterns.
+# Read by Conductor (it takes precedence over the "Files to copy" setting) and by Claude Code's own worktrees.
+# Adapt to where your env files really are:
+.env
+.env.local
+# <backend folder>/.env
+# <web app folder>/.env.local

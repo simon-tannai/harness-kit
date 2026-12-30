@@ -1,0 +1,66 @@
+{
+  "_readme": "A starting point: check every command against the repository's package.json scripts. harness-gate <lane|all> [--full] runs them; '{files}' becomes the changed files of the step, '{harness}' the plugin folder, '{profile}' this folder. 'hookBlocks': false fails the gate for the maestro without holding the engineer. Never an auto-fixing lint command here.",
+  "base": ["origin/main", "main", "origin/master", "master"],
+  "lanes": {
+    "backend": [
+      {
+        "name": "backend typecheck",
+        "cwd": "api",
+        "run": ["pnpm", "exec", "tsc", "--noEmit"],
+        "files": ["api/**/*.ts", "packages/shared-types/**/*.ts"]
+      },
+      {
+        "name": "backend lint on changed files, no fix",
+        "cwd": "api",
+        "run": ["pnpm", "exec", "eslint", "{files}"],
+        "files": ["api/**/*.ts"]
+      },
+      {
+        "name": "architecture check",
+        "run": ["node", "{harness}/checks/check-architecture.mjs", "--skip", "tests/core-unit-spec"]
+      },
+      {
+        "name": "every new core file has a unit spec",
+        "run": ["node", "{harness}/checks/check-architecture.mjs", "--only", "tests/core-unit-spec"],
+        "hookBlocks": false
+      },
+      {
+        "name": "unit specs for the core files this branch changed",
+        "run": ["node", "{harness}/checks/check-architecture.mjs", "--only", "tests/core-unit-spec", "--touched", "{files}"],
+        "files": ["api/**/*.ts"],
+        "hookBlocks": false
+      },
+      {
+        "name": "backend tests changed on this branch",
+        "cwd": "api",
+        "run": ["pnpm", "test", "{files}"],
+        "files": ["api/**/*.{spec,e2e-spec}.ts"]
+      }
+    ],
+    "frontend": [
+      {
+        "name": "web typecheck",
+        "cwd": "web",
+        "run": ["pnpm", "exec", "tsc", "--noEmit"],
+        "files": ["web/**", "packages/**"]
+      },
+      {
+        "name": "web lint on changed files, no fix",
+        "cwd": "web",
+        "run": ["pnpm", "exec", "eslint", "{files}"],
+        "files": ["web/**/*.{ts,tsx}"]
+      },
+      {
+        "name": "web tests changed on this branch",
+        "cwd": "web",
+        "run": ["pnpm", "exec", "vitest", "run", "{files}"],
+        "files": ["web/**/*.test.{ts,tsx}"]
+      },
+      {
+        "name": "frontend check (rendering, layers, reuse, tokens, mobile first)",
+        "run": ["node", "{harness}/checks/check-frontend.mjs"],
+        "files": ["web/**"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "_readme": "Config of the frontend check (harness-check frontend) for one Next.js app. A starting point: /harness:init adjusts it. Paths are relative to the project root, then to the app's root. 'rendering' is 'static-shell' when the app loads its data in the browser behind a thin server, or 'server' when pages load data on the server. Rules and options: checks/FRONTEND.md in the plugin.",
+  "apps": [
+    {
+      "name": "web",
+      "root": "web",
+      "rendering": "static-shell"
+    }
+  ],
+  "rules": {
+    "fe/cross-feature": "warn",
+    "fe/palette-classes": "warn",
+    "fe/fixed-width": "warn"
+  }
+}

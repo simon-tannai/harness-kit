@@ -1,0 +1,12 @@
+{
+  "name": "harness-kit",
+  "description": "A Claude Code plugin that turns a feature request into tested, reviewed commits.",
+  "owner": { "name": "Simon Tannai" },
+  "plugins": [
+    {
+      "name": "harness",
+      "source": "./harness",
+      "description": "Maestro and role agents with lanes, gates and code checks, configured per project by a profile."
+    }
+  ]
+}

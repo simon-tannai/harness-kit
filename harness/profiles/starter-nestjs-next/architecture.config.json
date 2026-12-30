@@ -1,0 +1,54 @@
+{
+  "_readme": "Config of the architecture check (harness-check architecture). A starting point: /harness:init adjusts it to the repository. Paths are relative to the project root. Rules and options: checks/README.md in the plugin.",
+  "projects": [
+    {
+      "root": "api",
+      "tsconfig": "tsconfig.json",
+      "include": ["apps/*/src/**/*.ts", "libs/**/src/**/*.ts", "src/**/*.ts"],
+      "exclude": ["**/*.d.ts", "**/*.{spec,test,e2e-spec}.ts", "**/*.mock.ts", "**/{test,tests,__tests__,__mocks__,__fixtures__,fixtures,e2e}/**", "**/migrations/**"],
+      "units": [
+        {
+          "kind": "app",
+          "path": "apps/{name}/src"
+        },
+        {
+          "kind": "domain",
+          "path": "libs/domains/{name}/src"
+        },
+        {
+          "kind": "use-case",
+          "path": "libs/use-cases/{name}/src"
+        },
+        {
+          "kind": "entities",
+          "path": "libs/entities/{name}/src"
+        },
+        {
+          "kind": "common",
+          "path": "libs/common/{name}/src"
+        }
+      ]
+    }
+  ],
+  "coreUnitSpecs": {
+    "classes": [
+      {
+        "kind": "service",
+        "units": ["domain"]
+      },
+      {
+        "kind": "useCase",
+        "units": ["use-case", "app"]
+      }
+    ],
+    "files": [],
+    "exclude": ["**/index.ts", "**/*.module.ts", "**/*.interface.ts", "**/*.interface.*.ts", "**/types/**", "**/*.type.ts", "**/*.types.ts", "**/*.enum.ts", "**/*.constant.ts", "**/*.constants.ts", "**/*.decorator.ts", "**/*.decorators.ts", "**/*.dto.ts", "**/*.d.ts"]
+  },
+  "rules": {
+    "di/export-token": "warn",
+    "hex/thin-use-case": "warn",
+    "hex/orm-imports": "warn",
+    "sql/raw-interpolation": "warn"
+  },
+  "ignore": {}
+}

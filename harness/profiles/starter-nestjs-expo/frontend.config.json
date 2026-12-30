@@ -1,0 +1,52 @@
+{
+  "_readme": "Config of the frontend check (harness-check frontend) for one Expo app. A starting point: /harness:init adjusts it. Paths are relative to the project root, then to the app's root. Rules and options: checks/FRONTEND.md in the plugin.",
+  "apps": [
+    {
+      "name": "mobile",
+      "root": "mobile",
+      "platform": "native",
+      "include": ["app/**/*.{ts,tsx}", "src/**/*.{ts,tsx}"],
+      "layers": [
+        {
+          "layer": "route",
+          "path": "app/**"
+        },
+        {
+          "layer": "ui",
+          "path": "src/components/ui/**"
+        },
+        {
+          "layer": "feature",
+          "path": "src/components/*/**"
+        },
+        {
+          "layer": "hook",
+          "path": "src/hooks/**"
+        },
+        {
+          "layer": "service",
+          "path": "src/services/**"
+        },
+        {
+          "layer": "context",
+          "path": "src/contexts/**"
+        },
+        {
+          "layer": "lib",
+          "path": "src/lib/**"
+        },
+        {
+          "layer": "lib",
+          "path": "src/theme/**"
+        }
+      ],
+      "rawElementsAllowedIn": ["src/components/ui/**"],
+      "rawColorsAllowedIn": ["src/theme/**"]
+    }
+  ],
+  "rules": {
+    "fe/cross-feature": "warn",
+    "fe/palette-classes": "warn",
+    "fe/fixed-width": "warn"
+  }
+}

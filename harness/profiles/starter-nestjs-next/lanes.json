@@ -1,0 +1,31 @@
+{
+  "_readme": "Who may edit what. A starting point: /harness:init adjusts the paths to the repository. Each lane names its paths, its engineer, its commit scope, its kind (backend, web or mobile) and its stack pack. See scripts/lanes.mjs in the plugin for the format.",
+  "lanes": {
+    "backend": {
+      "paths": ["api/**", "packages/shared-types/**"],
+      "engineer": "backend-engineer",
+      "scope": "api",
+      "kind": "backend",
+      "pack": "nestjs-hex"
+    },
+    "frontend": {
+      "paths": ["web/**"],
+      "engineer": "frontend-developer",
+      "scope": "web",
+      "kind": "web",
+      "pack": "next-static-shell"
+    }
+  },
+  "roles": {
+    "tech-lead": "specs-only",
+    "tester-engineer": "tests-only",
+    "ui-ux-designer": "design-only",
+    "code-reviewer": "read-only",
+    "security-reviewer": "read-only"
+  },
+  "shared": ["pnpm-lock.yaml", "**/pnpm-lock.yaml"],
+  "tests": ["**/*.{spec,test,e2e-spec}.{ts,tsx,js,jsx,mjs,cjs,mts,cts}", "**/*.mock.{ts,tsx}", "**/{__tests__,__mocks__,__fixtures__,fixtures,test,tests,e2e}/**", "**/{playwright,jest,vitest}.config.*", "**/jest-e2e.json", "**/jest.setup.*"],
+  "scratch": [".context/**"],
+  "spec": [".context/spec.md"],
+  "protected": [".claude/**", "**/AGENTS.md", "**/CLAUDE.md", "**/DESIGN.md", "**/REVIEW.md", "conductor/**", ".worktreeinclude", "**/{.eslintrc,.eslintrc.*,eslint.config.*}", "**/design-system/**"]
+}

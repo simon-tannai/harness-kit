@@ -1,0 +1,10 @@
+#!/usr/bin/env node
+// harness-check architecture|frontend [options]: the two code checks, with this project's profile.
+const which = process.argv[2];
+const file = { architecture: 'check-architecture.mjs', frontend: 'check-frontend.mjs' }[which];
+if (!file) {
+  console.error('usage: harness-check <architecture|frontend> [--inventory <app>] [--no-baseline] [--all] [--json] [--only <rules>] [--config <file>]');
+  process.exit(2);
+}
+process.argv.splice(2, 1);
+import('../checks/' + file);

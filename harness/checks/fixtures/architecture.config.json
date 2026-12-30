@@ -1,0 +1,203 @@
+{
+  "_readme": "An example of a project's config for the architecture check (harness-check architecture): a NestJS monorepo with apps, domain libs, a use-case lib, entities and common code. The self-test (checks/selftest.mjs) runs its fixture with it. Rules and options: checks/README.md.",
+  "repoRoot": "../..",
+  "baseline": "architecture.baseline.json",
+  "projects": [
+    {
+      "root": "backends/acme-backends",
+      "tsconfig": "tsconfig.json",
+      "include": [
+        "apps/*/src/**/*.ts",
+        "libs/**/src/**/*.ts"
+      ],
+      "exclude": [
+        "**/*.d.ts",
+        "**/*.{spec,test,e2e-spec}.ts",
+        "**/*.mock.ts",
+        "**/{test,tests,__tests__,__mocks__,__fixtures__,fixtures,e2e}/**",
+        "**/migrations/**",
+        "libs/common/testing/**"
+      ],
+      "units": [
+        {
+          "kind": "app",
+          "path": "apps/{name}/src"
+        },
+        {
+          "kind": "entities",
+          "path": "libs/{name}/entities/src"
+        },
+        {
+          "kind": "domain",
+          "path": "libs/acme/domains/{name}/src"
+        },
+        {
+          "kind": "use-case",
+          "path": "libs/acme/use-cases/{name}/src"
+        },
+        {
+          "kind": "acme",
+          "path": "libs/acme/{name}/src"
+        },
+        {
+          "kind": "admin",
+          "path": "libs/admin/{name}/src"
+        },
+        {
+          "kind": "common",
+          "path": "libs/common/{name}/src"
+        }
+      ]
+    }
+  ],
+  "allowedImports": {
+    "app": [
+      "use-case",
+      "domain",
+      "acme",
+      "entities",
+      "admin",
+      "common"
+    ],
+    "use-case": [
+      "use-case",
+      "domain",
+      "acme",
+      "entities",
+      "common"
+    ],
+    "domain": [
+      "domain",
+      "acme",
+      "entities",
+      "common"
+    ],
+    "acme": [
+      "domain",
+      "acme",
+      "entities",
+      "common"
+    ],
+    "admin": [
+      "admin",
+      "entities",
+      "common"
+    ],
+    "entities": [
+      "entities",
+      "common"
+    ],
+    "common": [
+      "common"
+    ]
+  },
+  "placement": {
+    "service": [
+      "app",
+      "use-case",
+      "domain",
+      "acme",
+      "common"
+    ],
+    "repository": [
+      "domain",
+      "acme",
+      "common"
+    ],
+    "useCase": [
+      "use-case",
+      "app"
+    ],
+    "controller": [
+      "app"
+    ]
+  },
+  "moduleRequiredIn": [
+    "domain",
+    "use-case"
+  ],
+  "countServicesFrom": [
+    "domain"
+  ],
+  "maxOtherDomainServices": 1,
+  "placementHints": {
+    "service": "Here: domain services in libs/acme/domains/<domain>/src/services, app services in apps/<app>/src/modules/<feature>, technical services in libs/common.",
+    "repository": "Here: libs/acme/domains/<domain>/src/repositories.",
+    "useCase": "Here: libs/acme/use-cases/<flow>, or apps/<app>/src/modules/use-cases/<flow>.",
+    "controller": "Here: apps/<app>/src/modules/<feature>."
+  },
+  "sharedRepositoryKinds": [
+    "common"
+  ],
+  "clientLibs": [
+    "*-client"
+  ],
+  "appServicesByClass": true,
+  "allowConcrete": [],
+  "baseClasses": {
+    "service": [
+      "BaseService"
+    ],
+    "repository": [
+      "BaseRepository"
+    ]
+  },
+  "baseClassUnits": [
+    "domain"
+  ],
+  "exportOnlyServicesIn": [
+    "domain",
+    "use-case"
+  ],
+  "ormAllowedIn": [
+    "common:core",
+    "common:typeorm",
+    "common:unit-of-work",
+    "entities:acme",
+    "entities:admin"
+  ],
+  "ignoreInterfaces": [],
+  "coreUnitSpecs": {
+    "classes": [
+      {
+        "kind": "service",
+        "units": [
+          "domain"
+        ]
+      },
+      {
+        "kind": "useCase",
+        "units": [
+          "use-case",
+          "app"
+        ]
+      }
+    ],
+    "files": [
+      "backends/acme-backends/libs/common/{auth,crypto,hash,otp}/src/**/*.ts"
+    ],
+    "exclude": [
+      "**/index.ts",
+      "**/*.module.ts",
+      "**/*.interface.ts",
+      "**/*.interface.*.ts",
+      "**/types/**",
+      "**/*.type.ts",
+      "**/*.types.ts",
+      "**/*.enum.ts",
+      "**/*.constant.ts",
+      "**/*.constants.ts",
+      "**/*.decorator.ts",
+      "**/*.decorators.ts",
+      "**/*.dto.ts",
+      "**/*.d.ts"
+    ]
+  },
+  "rules": {
+    "di/export-token": "warn",
+    "hex/thin-use-case": "warn",
+    "hex/orm-imports": "warn",
+    "sql/raw-interpolation": "warn"
+  },
+  "ignore": {}
+}
